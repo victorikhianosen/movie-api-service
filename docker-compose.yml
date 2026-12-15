@@ -1,34 +1,21 @@
-
 services:
   backend:
     build:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
-
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://host.docker.internal:3306/${DB_NAME:?DB_NAME is required}
       SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:?DB_USERNAME is required}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
       API_SECURITY_API_KEY: ${BACKEND_API_KEY:?BACKEND_API_KEY is required}
       SERVER_PORT: "5000"
-
     extra_hosts:
       - "host.docker.internal:host-gateway"
-
     volumes:
       - movie-storage:/tmp/movie-downloader
-
     ports:
       - "5000:5000"
 
-    networks:
-      - movie-downloader-net
-
 volumes:
   movie-storage:
-
-networks:
-  movie-downloader-net:
-    external: true
-    name: movie-downloader-net
