@@ -57,14 +57,15 @@ public class YtDlpService {
             return cached.json;
         }
 
-        List<String> command = List.of(
+        List<String> command = new ArrayList<>(List.of(
                 properties.getYtDlpPath(),
                 "-J",
                 "--no-warnings",
                 "--skip-download",
-                "--no-playlist",
-                url
-        );
+                "--no-playlist"
+        ));
+        addCookiesIfConfigured(command);
+        command.add(url);
         ProcessResult result = run(command, properties.getInspectTimeoutSeconds());
         if (result.exitCode != 0) {
             throw new VideoExtractionException(classifyFailure(result.stderr));
@@ -76,6 +77,19 @@ public class YtDlpService {
             return parsed;
         } catch (IOException e) {
             throw new VideoExtractionException("Failed to parse video metadata", e);
+        }
+    }
+
+    private void addCookiesIfConfigured(List<String> command) {
+        String cookiesFile = properties.getCookiesFile();
+        if (cookiesFile != null && !cookiesFile.isBlank()) {
+            command.add("--cookies");
+            command.add(cookiesFile);
+        }
+        String playerClient = properties.getPlayerClient();
+        if (playerClient != null && !playerClient.isBlank()) {
+            command.add("--extractor-args");
+            command.add("youtube:player_client=" + playerClient);
         }
     }
 
@@ -132,6 +146,7 @@ public class YtDlpService {
             command.add("aria2c:-x16 -s16 -k1M --summary-interval=1 --console-log-level=warn");
         }
 
+        addCookiesIfConfigured(command);
         command.add(url);
         return runWithProgress(command, properties.getDownloadTimeoutSeconds(), Math.max(1, expectedStreamCount),
                 onProgress);

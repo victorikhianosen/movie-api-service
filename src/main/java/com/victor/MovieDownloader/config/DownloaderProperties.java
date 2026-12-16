@@ -15,6 +15,13 @@ public class DownloaderProperties {
     private long fileRetentionHours = 24;
     private int concurrentFragments = 8;
     private String aria2cPath = "";
+    // Path to a Netscape-format cookies.txt from a real, logged-in YouTube session. Requests from
+    // server/datacenter IPs increasingly get "Sign in to confirm you're not a bot" without this.
+    private String cookiesFile = "";
+    // Which YouTube client yt-dlp impersonates (--extractor-args youtube:player_client=...).
+    // "android" usually skips the bot-check that the default "web" client triggers on server IPs,
+    // without needing cookies at all. Leave blank to use yt-dlp's own default.
+    private String playerClient = "android";
 
     public String getYtDlpPath() {
         return ytDlpPath;
@@ -94,5 +101,21 @@ public class DownloaderProperties {
 
     public void setAria2cPath(String aria2cPath) {
         this.aria2cPath = aria2cPath;
+    }
+
+    public String getCookiesFile() {
+        return cookiesFile;
+    }
+
+    public void setCookiesFile(String cookiesFile) {
+        this.cookiesFile = cookiesFile;
+    }
+
+    public String getPlayerClient() {
+        return playerClient;
+    }
+
+    public void setPlayerClient(String playerClient) {
+        this.playerClient = playerClient;
     }
 }
