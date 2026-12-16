@@ -19,23 +19,13 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
       API_SECURITY_API_KEY: ${BACKEND_API_KEY:?BACKEND_API_KEY is required}
       SERVER_PORT: "5000"
-      # Points at the cookies.txt bind-mounted below. An empty/placeholder file is harmless --
-      # yt-dlp just gets no cookies, same as if this weren't set at all.
+      # Points at the cookies.txt baked into the image by the Dockerfile -- no host file needed.
       DOWNLOADER_COOKIESFILE: /app/cookies.txt
       DOWNLOADER_POTPROVIDERBASEURL: http://bgutil-provider:4416
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
       - movie-storage:/tmp/movie-downloader
-      # Export this from a real, logged-in YouTube session (e.g. the "Get cookies.txt LOCALLY"
-      # browser extension). Lives outside the repo/stack folder on purpose -- this is a
-      # git-managed stack, and a redeploy must never touch or wipe it. Create the file on the
-      # server first (e.g. `mkdir -p /opt/movie-downloader && touch /opt/movie-downloader/cookies.txt`)
-      # before the first deploy, since Docker creates an empty directory instead of failing if the
-      # host path doesn't exist yet, which silently breaks this mount.
-      # Writable (not :ro) -- yt-dlp rewrites this file on exit to persist cookies YouTube rotated
-      # during the session; mounting it read-only crashes with "Read-only file system" on every run.
-      - /opt/movie-downloader/cookies.txt:/app/cookies.txt
     ports:
       - "5000:5000"
 

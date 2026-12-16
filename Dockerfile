@@ -23,6 +23,9 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /app/target/*.jar app.jar
+# Baked into the image directly -- see DOWNLOADER_COOKIESFILE in docker-compose.yml. No host
+# bind-mount or manual server setup needed; a new cookies.txt here just needs a rebuild+redeploy.
+COPY cookies.txt cookies.txt
 
 EXPOSE 5000
 ENTRYPOINT ["java", "-jar", "app.jar"]

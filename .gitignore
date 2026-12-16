@@ -1,6 +1,8 @@
-# Real YouTube session cookies -- never commit these, they let yt-dlp act as your logged-in account.
-cookies.txt
+# Real YouTube session cookies normally shouldn't be committed -- they let yt-dlp act as your
+# logged-in account. This repo intentionally commits MovieDownloader/cookies.txt anyway (private
+# repo, by explicit request), so only ignore other stray exports, not that one tracked file.
 *cookies*.txt
+!/cookies.txt
 
 HELP.md
 target/
