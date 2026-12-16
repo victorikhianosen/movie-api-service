@@ -319,7 +319,7 @@ public class YtDlpService {
 
     private String truncate(String s) {
         if (s == null) return "";
-        return s.length() > 500 ? s.substring(0, 500) : s;
+        return s.length() > 4000 ? s.substring(0, 4000) : s;
     }
 
     public record ProcessResult(int exitCode, String stdout, String stderr) {
