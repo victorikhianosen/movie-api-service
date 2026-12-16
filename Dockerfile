@@ -16,6 +16,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-pip ffmpeg aria2 curl ca-certificates \
     && curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp \
     && chmod a+rx /usr/local/bin/yt-dlp \
+    # yt-dlp plugin that fetches PO tokens from the bgutil-provider sidecar (see docker-compose.yml)
+    # so YouTube stops treating this server's requests as a bot, without needing browser cookies.
+    && python3 -m pip install --no-cache-dir --break-system-packages -U bgutil-ytdlp-pot-provider \
     && apt-get purge -y curl \
     && rm -rf /var/lib/apt/lists/*
 

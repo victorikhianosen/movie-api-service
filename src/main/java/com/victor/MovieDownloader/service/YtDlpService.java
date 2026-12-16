@@ -86,10 +86,19 @@ public class YtDlpService {
             command.add("--cookies");
             command.add(cookiesFile);
         }
+
+        List<String> extractorArgs = new ArrayList<>();
         String playerClient = properties.getPlayerClient();
         if (playerClient != null && !playerClient.isBlank()) {
+            extractorArgs.add("player_client=" + playerClient);
+        }
+        String potProviderBaseUrl = properties.getPotProviderBaseUrl();
+        if (potProviderBaseUrl != null && !potProviderBaseUrl.isBlank()) {
+            extractorArgs.add("getpot_bgutil_baseurl=" + potProviderBaseUrl);
+        }
+        if (!extractorArgs.isEmpty()) {
             command.add("--extractor-args");
-            command.add("youtube:player_client=" + playerClient);
+            command.add("youtube:" + String.join(";", extractorArgs));
         }
     }
 

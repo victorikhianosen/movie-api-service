@@ -22,6 +22,10 @@ public class DownloaderProperties {
     // "android" usually skips the bot-check that the default "web" client triggers on server IPs,
     // without needing cookies at all. Leave blank to use yt-dlp's own default.
     private String playerClient = "android";
+    // Base URL of the bgutil-ytdlp-pot-provider sidecar (see docker-compose.yml) that yt-dlp asks
+    // for PO tokens -- the credential YouTube's anti-bot layer actually checks for. Leave blank
+    // to disable (yt-dlp will then rely on player_client alone, which isn't always enough).
+    private String potProviderBaseUrl = "";
 
     public String getYtDlpPath() {
         return ytDlpPath;
@@ -117,5 +121,13 @@ public class DownloaderProperties {
 
     public void setPlayerClient(String playerClient) {
         this.playerClient = playerClient;
+    }
+
+    public String getPotProviderBaseUrl() {
+        return potProviderBaseUrl;
+    }
+
+    public void setPotProviderBaseUrl(String potProviderBaseUrl) {
+        this.potProviderBaseUrl = potProviderBaseUrl;
     }
 }
