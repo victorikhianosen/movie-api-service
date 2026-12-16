@@ -1,5 +1,6 @@
 # Real YouTube session cookies -- never commit these, they let yt-dlp act as your logged-in account.
 cookies.txt
+*cookies*.txt
 
 HELP.md
 target/
