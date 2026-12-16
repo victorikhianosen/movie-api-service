@@ -33,7 +33,9 @@ services:
       # server first (e.g. `mkdir -p /opt/movie-downloader && touch /opt/movie-downloader/cookies.txt`)
       # before the first deploy, since Docker creates an empty directory instead of failing if the
       # host path doesn't exist yet, which silently breaks this mount.
-      - /opt/movie-downloader/cookies.txt:/app/cookies.txt:ro
+      # Writable (not :ro) -- yt-dlp rewrites this file on exit to persist cookies YouTube rotated
+      # during the session; mounting it read-only crashes with "Read-only file system" on every run.
+      - /opt/movie-downloader/cookies.txt:/app/cookies.txt
     ports:
       - "5000:5000"
 
